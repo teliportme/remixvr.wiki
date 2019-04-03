@@ -45,7 +45,8 @@ sudo systemctl start remixvr
 sudo systemctl enable remixvr
 ```
 14. Check if it's running by `sudo systemctl status remixvr`
-15. Setup nginx to run with uwsgi. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04))
+15. Setup nginx to run with uwsgi. And setup letsencrypt ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04))
+To install nginx use the following.
 ```
 sudo apt update
 sudo apt install nginx
