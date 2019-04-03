@@ -44,3 +44,4 @@ sudo systemctl enable remixvr
 ```
 13. Check if it's running by `sudo systemctl status`
 14. Setup nginx to run with uwsgi. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04))
+15. [Install postgres](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04) and create a new database named `remixvr`.
