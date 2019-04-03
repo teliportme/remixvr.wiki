@@ -16,10 +16,10 @@ To setup backend server, follow the steps below.
 virtualenv env
 source env/bin/activate
 ```
-9. Install uwsgi `pip install uwsgi`
-10. Setup a new service `sudo vi /etc/systemd/system/remixvr.service`
-11. Copy the following contents in the file. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04)).
-
+9. Copy remixvr content to server.
+10. Install uwsgi `pip install uwsgi`
+11. Setup a new service `sudo vi /etc/systemd/system/remixvr.service`
+12. Copy the following contents in the file. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04)).
 _If you're setting up staging and production on the same server make sure to update `remixvr.sock` value in remixvr.ini and setup appropriate nginx setting._
 
 ```ini
@@ -37,11 +37,12 @@ ExecStart=/home/ubuntu/remixvr/env/bin/uwsgi --ini remixvr.ini
 [Install]
 WantedBy=multi-user.target
 ```
-12. Run the following commands.
+
+13. Run the following commands.
 ```bash
 sudo systemctl start remixvr
 sudo systemctl enable remixvr
 ```
-13. Check if it's running by `sudo systemctl status`
-14. Setup nginx to run with uwsgi. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04))
-15. [Install postgres](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04) and create a new database named `remixvr`.
+14. Check if it's running by `sudo systemctl status`
+15. Setup nginx to run with uwsgi. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04))
+16. [Install postgres](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04) and create a new database named `remixvr`.
