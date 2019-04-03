@@ -18,7 +18,10 @@ source env/bin/activate
 ```
 9. Install uwsgi `pip install uwsgi`
 10. Setup a new service `sudo vi /etc/systemd/system/remixvr.service`
-11. Copy the following contents in the file. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04))
+11. Copy the following contents in the file. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04)).
+
+_If you're setting up staging and production on the same server make sure to update `remixvr.sock` value in remixvr.ini and setup appropriate nginx setting._
+
 ```ini
 [Unit]
 Description=uWSGI instance to serve remixvR
