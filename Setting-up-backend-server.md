@@ -13,6 +13,7 @@ To setup backend server, follow the steps below.
 7. Create new folder called remixvr `mkdir remixvr`
 8. Setup virtualenv 
 ```bash
+cd remixvr
 virtualenv env
 source env/bin/activate
 ```
