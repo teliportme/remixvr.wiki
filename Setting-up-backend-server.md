@@ -44,6 +44,6 @@ WantedBy=multi-user.target
 sudo systemctl start remixvr
 sudo systemctl enable remixvr
 ```
-14. Check if it's running by `sudo systemctl status`
+14. Check if it's running by `sudo systemctl status remixvr`
 15. Setup nginx to run with uwsgi. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04))
 16. [Install postgres](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04) and create a new database named `remixvr`.
