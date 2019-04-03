@@ -17,7 +17,7 @@ cd remixvr
 virtualenv env
 source env/bin/activate
 ```
-9. Copy remixvr content to server.
+9. Copy remixvr content to server and install requirements using `pip install -r requirements/dev.txt`.
 10. Install uwsgi `pip install uwsgi`
 11. Setup a new service `sudo vi /etc/systemd/system/remixvr.service`
 12. Copy the following contents in the file. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04)).
