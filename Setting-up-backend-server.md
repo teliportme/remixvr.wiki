@@ -1,0 +1,43 @@
+To setup backend server, follow the steps below.
+
+1. Create a new server with Ubuntu 18.04 on any cloud platform. Create a new user called `ubuntu` as non root user.
+2. Run the following commands
+  ```bash
+  sudo apt update
+  sudo apt install python3-pip python3-dev build-essential libssl-dev libffi-dev python3-setuptools zlib1g-dev
+  ```
+3. Install pyenv `curl https://pyenv.run | bash`
+4. Install python 3.6.4 `pyenv install 3.6.4`
+5. Use python 3.6.4 `pyenv global 3.6.4`
+6. Install virtualenv `pip install virtualenv`
+7. Create new folder called remixvr `mkdir remixvr`
+8. Setup virtualenv 
+```bash
+virtualenv env
+source env/bin/activate
+```
+9. Install uwsgi `pip install uwsgi`
+10. Setup a new service `sudo vi /etc/systemd/system/remixvr.service`
+11. Copy the following contents in the file. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04))
+```ini
+[Unit]
+Description=uWSGI instance to serve remixvR
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/remixvr
+Environment="PATH=/home/ubuntu/remixvr/env/bin"
+ExecStart=/home/ubuntu/remixvr/env/bin/uwsgi --ini remixvr.ini
+
+[Install]
+WantedBy=multi-user.target
+```
+12. Run the following commands.
+```bash
+sudo systemctl start remixvr
+sudo systemctl enable remixvr
+```
+13. Check if it's running by `sudo systemctl status`
+14. Setup nginx to run with uwsgi. ([Reference](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uswgi-and-nginx-on-ubuntu-18-04))
