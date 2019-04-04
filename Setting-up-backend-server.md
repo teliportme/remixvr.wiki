@@ -58,4 +58,5 @@ sudo apt install nginx
 3. We'll use this user to access our database
 4. Create a `.env` file in `remixvr` parent directory and add `DATABASE_URL` with database connection url with the format mentioned [here](http://flask-sqlalchemy.pocoo.org/2.3/config/#connection-uri-format).
 5. Restart remixvr service `sudo systemctl restart remixvr`
+6. Setup database `flask db upgrade`
 6. Test everything is working propertly by accessing the api
