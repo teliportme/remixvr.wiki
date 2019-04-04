@@ -51,4 +51,11 @@ To install nginx use the following.
 sudo apt update
 sudo apt install nginx
 ```
-16. [Install postgres](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04) and create a new database named `remixvr`.
+
+## Setting up database
+1. [Install postgres](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-18-04) and create a new database named `remixvr`.
+2. Create a new user with with password as mentioned in the above article.
+3. We'll use this user to access our database
+4. Create a `.env` file in `remixvr` parent directory and add `DATABASE_URL` with database connection url with the format mentioned [here](http://flask-sqlalchemy.pocoo.org/2.3/config/#connection-uri-format).
+5. Restart remixvr service `sudo systemctl restart remixvr`
+6. Test everything is working propertly by accessing the api
